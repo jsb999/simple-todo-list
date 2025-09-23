@@ -3,21 +3,51 @@ package org.example;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import java.util.List;
 
 class AppTest {
-  private ToDoList list;
+  @Test
+    void taskHasUniqueId() {
+      Task tempT = new Task("Task1", "Desc1");
+      Task tempT2 = new Task("Task2", "Desc2");
 
-  @BeforeEach
-  void setUp() {
-      list = new ToDoList();
+      assertNotEquals(tempT.getId(), tempT2.getId());
+    }
+  
+  @Test
+  void taskDefaultsNotCompleted() {
+    Task tempT = new Task("Task1", "Desc1");
+    AssertEquals(tempT.getCompleated(),false);
   }
 
   @Test
-    void taskHasUniqueId() {
-        Task t1 = new Task("Task1", "Desc1");
-        Task t2 = new Task("Task2", "Desc2");
+  void taskMarkedAsCompleted() {
+    Task tempT = new Task("Task1", "Desc");
+    tempT.setCompleated(true);      
+    AssertEquals(tempT.getCompleated(),false);
+  }
 
-        assertNotEquals(t1.getId(), t2.getId(), "Each task should have a unique ID");
-    }
+  @Test
+  void addTaskTest() {
+    ToDoList list = new ToDoList();
+    list.addTask(new Task("Task1", "Desc"));
+    assertEquals(1, list.returnIncompleateTasks().size());
+  }
+
+  @Test
+  void clearTaskTest(){
+    ToDoList list = new ToDoList();
+    list.addTask(new Task("Task1", "Desc"));
+    list.addTask(new Task("task2","Descript"));
+    list.clearTasks();
+    assertEquals(0, list.returnIncompleateTasks().size());
+  }
+
+  @Test
+  void markTaskAsCompleated(){
+    ToDoList list = new ToDoList();
+    list.addTask(new Task("Task1", "Desc"));
+    list.markCompleate(list.returnIncompleateTasks().get(0));
+    assertEquals(1, list.returnCompleatedTasks().size());
+  }
+  
 }
